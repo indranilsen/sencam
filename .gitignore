@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.h264
+*.mp4
+*.mkv
+*.log
+recordings/
+secrets/
