@@ -2,3 +2,14 @@ module(name = "sencam")
 
 bazel_dep(name = "rules_cc", version = "0.2.28")
 bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
+
+new_local_repository = use_repo_rule(
+    "@bazel_tools//tools/build_defs/repo:local.bzl",
+    "new_local_repository",
+)
+
+new_local_repository(
+    name = "libcamera",
+    build_file = "//:libcamera.BUILD",
+    path = "/usr",
+)

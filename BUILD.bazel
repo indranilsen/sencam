@@ -1,4 +1,4 @@
-load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_test")
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
 
 cc_binary(
     name = "sencam",
@@ -19,4 +19,31 @@ cc_test(
     data = [":sencam_output"],
     env = {"SENCAM_OUTPUT": "$(rootpath :sencam_output)"},
     deps = ["@googletest//:gtest_main"],
+)
+
+cc_library(
+    name = "ppm",
+    srcs = ["ppm.cc"],
+    hdrs = ["ppm.h"],
+)
+
+cc_test(
+    name = "ppm_test",
+    srcs = ["ppm_test.cc"],
+    deps = [
+        ":ppm",
+        "@googletest//:gtest_main",
+    ],
+)
+
+# Needs libcamera-dev on the build machine, so it is excluded from //...; build
+# it explicitly on the Raspberry Pi: bazel build //:sencam_capture
+cc_binary(
+    name = "sencam_capture",
+    srcs = ["capture_main.cc"],
+    tags = ["manual"],
+    deps = [
+        ":ppm",
+        "@libcamera",
+    ],
 )
