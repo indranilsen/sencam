@@ -5,10 +5,18 @@ cc_binary(
     srcs = ["main.cc"],
 )
 
+# Fails the build if sencam exits with a non-zero status.
+genrule(
+    name = "sencam_output",
+    outs = ["sencam_output.txt"],
+    cmd = "$(location :sencam) > $@",
+    tools = [":sencam"],
+)
+
 cc_test(
     name = "sencam_smoke_test",
     srcs = ["sencam_smoke_test.cc"],
-    args = ["$(rootpath :sencam)"],
-    data = [":sencam"],
+    data = [":sencam_output"],
+    env = {"SENCAM_OUTPUT": "$(rootpath :sencam_output)"},
     deps = ["@googletest//:gtest_main"],
 )
