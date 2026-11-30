@@ -22,3 +22,20 @@ jobs:
         run: bazel build //...
       - name: Test
         run: bazel test //...
+      - name: Inspect executable
+        run: |
+          file -L bazel-bin/sencam
+          readelf -h bazel-bin/sencam | grep -E 'Class|Machine|Type'
+          readelf -l bazel-bin/sencam | grep 'Requesting program interpreter'
+          readelf -d bazel-bin/sencam | grep NEEDED
+          ldd bazel-bin/sencam
+          objdump -T bazel-bin/sencam | grep -oE '(GLIBC|GLIBCXX|CXXABI)_[0-9.]+' | sort -Vu
+      - name: Stage executable
+        run: |
+          mkdir dist
+          cp bazel-bin/sencam dist/sencam
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sencam-linux-arm64
+          path: dist/sencam
+          if-no-files-found: error
