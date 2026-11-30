@@ -1,0 +1,14 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_test")
+
+cc_binary(
+    name = "sencam",
+    srcs = ["main.cc"],
+)
+
+cc_test(
+    name = "sencam_smoke_test",
+    srcs = ["sencam_smoke_test.cc"],
+    args = ["$(rootpath :sencam)"],
+    data = [":sencam"],
+    deps = ["@googletest//:gtest_main"],
+)
